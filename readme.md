@@ -164,6 +164,18 @@ The slider requires a small extra script.
 3. Your default browser (Chrome, Firefox, Edge, Safari) should open.  
 4. You should see a map with a slider in the corner. Drag it to see markers appear.
 
+When the map first opens, you see one marker, and the slider is at the earliest date:
+
+![Map with one marker and the slider in the top right corner set to 1992/01](images/map-first-date.jpg)
+
+Drag the slider all the way to the right to see all three markers:
+
+![The same map with three markers and the slider set to 1992/07](images/map-last-date.jpg)
+
+Click a marker to open its popup:
+
+![A popup on one marker showing its title, date and description](images/map-popup.jpg)
+
 ---
 
 ## Step 5: Troubleshooting
