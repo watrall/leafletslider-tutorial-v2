@@ -1,0 +1,20 @@
+# How this appears on Learn, the Wunderkammer Labs learning library. Change it here, not in Learn.
+title: Build a Leaflet time-slider map
+description: Make a web map with a time slider that shows points as you move through the years. You create
+  each file from scratch and can publish the map with GitHub Pages. No technical background needed.
+topics:
+  - geospatial
+  - interactive-heritage
+tools:
+  - Leaflet
+  - JavaScript
+difficulty: Intermediate
+duration: About 1 hour
+attribution: Based on the original tutorial by Brian Geyer
+license:
+  name: CC0 1.0
+  path: LICENSE
+pages:
+  - path: readme.md
+assets:
+  - data/popups.json
