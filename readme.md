@@ -3,7 +3,7 @@
 This tutorial will teach you, step by step, how to create a web map with a **time slider**.  
 The slider will let you move through different years (or dates) and see points appear on the map.
 
-This tutorial is based on a [previous verion](https://github.com/chi-initiative/LeafletSlider-tutorial) created by [Brian Geyer](https://github.com/geyerbri).  This version contains significant updates and improvements.  
+This tutorial is based on a [previous version](https://github.com/chi-initiative/LeafletSlider-tutorial) created by [Brian Geyer](https://github.com/geyerbri).  This version contains significant updates and improvements.  
 
 ⚠️ This tutorial assumes **no technical background at all**.  
 Every step is written as if you have never created a web page before.
@@ -13,10 +13,11 @@ Every step is written as if you have never created a web page before.
 ## What You Will End Up With
 At the end of this tutorial, you will have a folder on your computer that contains:
 - A web page (`index.html`)  
-- A plugin file (`SliderControl.js`)  
-- An optional data file (`popups.json`)  
+- A plugin file (`SliderControl.js`), inside a folder named `js`  
 
-When you double-click `index.html`, a map will open in your browser with markers that appear when you drag a time slider.
+When you double-click `index.html`, a map will open in your browser with markers that appear when you drag a time slider. You need an internet connection to see the map, because the background map and some of the code are loaded from the web.
+
+To compare your work with a finished copy, see [`complete.html`](complete.html). It has the same code as Step 2.
 
 ---
 
@@ -24,17 +25,15 @@ When you double-click `index.html`, a map will open in your browser with markers
 1. On your **desktop**, right-click → **New Folder**.  
 2. Name the folder: `leaflet-map` (you can choose a different name, but keep it simple).
 
-Inside that folder, create two more folders:
-- One named `js`  
-- One named `data`  
+Inside that folder, create one more folder named `js`.
 
-Your folder should look like this (empty for now):
+When you finish Step 3, your folder will look like this:
 
 ```
 leaflet-map/
 ├─ index.html
-├─ js/
-├─ data/
+└─ js/
+   └─ SliderControl.js
 ```
 
 ---
@@ -43,11 +42,15 @@ leaflet-map/
 This will be your main web page.
 
 1. Open **Notepad (Windows)** or **TextEdit (Mac)**.  
-   - On Mac: go to `Format → Make Plain Text` before pasting code.  
+   - On Mac: choose **File → New**, then **Format → Make Plain Text**, before pasting the code.  
 2. Copy **all the text below**.  
 3. Paste it into the blank file.  
 4. Save it into your `leaflet-map` folder as:  
-   **`index.html`** (make sure the file ends with `.html`, not `.txt`).
+   **`index.html`** (make sure the file ends with `.html`, not `.txt`).  
+   - On Windows: in the Save window, set **Save as type** to **All files** before you save.  
+   - On Mac: if TextEdit asks which extension to use, click **Use .html**.
+
+**To change the file later on a Mac:** TextEdit may show the finished page instead of the code. To see the code, choose **TextEdit → Settings**, click **Open and Save**, and select **Display HTML files as HTML code instead of formatted text**. Then open the file again.
 
 ```html
 <!doctype html>
@@ -94,7 +97,7 @@ This will be your main web page.
 
       // 2) Add the background map (tiles)
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map1);
 
       // 3) Add some points (markers) with dates
@@ -149,12 +152,13 @@ This will be your main web page.
 ## Step 3: Add the Plugin File
 The slider requires a small extra script.
 
-1. In your `leaflet-map/js/` folder, create a new file named:  
-   **`SliderControl.js`**  
-2. Copy the plugin code you downloaded (or that came with this tutorial) into that file.  
-3. Save it.  
+1. Open the [`SliderControl.js` page on GitHub](js/SliderControl.js). You do not need an account.  
+2. Click the download button above the code (**A**). When you point to it, its label says **Download raw file**. The file goes to your **Downloads** folder.  
+3. Move the file into the `js` folder inside `leaflet-map`.  
 
-**Important:** The file name must be **exactly** `SliderControl.js` and it must be inside the `js` folder.
+![The SliderControl.js page on GitHub. A marks the download button above the code, at the right.](images/plugin-download.jpg)
+
+**Important:** The file name must be **exactly** `SliderControl.js` and it must be inside the `js` folder. If you download it twice, your computer may name the second copy `SliderControl (1).js`, which will not work.
 
 ---
 
@@ -162,19 +166,19 @@ The slider requires a small extra script.
 1. Go to your `leaflet-map` folder.  
 2. Double-click `index.html`.  
 3. Your default browser (Chrome, Firefox, Edge, Safari) should open.  
-4. You should see a map with a slider in the corner. Drag it to see markers appear.
+4. You should see a map with a slider in the top right corner.
 
-When the map first opens, you see one marker, and the slider is at the earliest date:
+When the map first opens, the slider is at the earliest date (**A**) and you see one marker (**B**):
 
-![Map with one marker and the slider in the top right corner set to 1992/01](images/map-first-date.jpg)
+![The finished map when it first opens. A marks the slider, set to 1992/01. B marks the only marker.](images/map-first-date.jpg)
 
-Drag the slider all the way to the right to see all three markers:
+Drag the slider's handle all the way to the right (**A**). The other two markers appear (**B** and **C**):
 
-![The same map with three markers and the slider set to 1992/07](images/map-last-date.jpg)
+![The same map with the slider at the right end. A marks the slider, set to 1992/07. B and C mark the two new markers.](images/map-last-date.jpg)
 
-Click a marker to open its popup:
+Click a marker to open its popup (**A**):
 
-![A popup on one marker showing its title, date and description](images/map-popup.jpg)
+![The map with one popup open. A marks the popup, which shows a title, a date and a description.](images/map-popup.jpg)
 
 ---
 
@@ -185,34 +189,50 @@ Click a marker to open its popup:
 - **Markers in the wrong place?**  
   Remember: GeoJSON uses `[longitude, latitude]`. Longitude is left-right, latitude is up-down.  
 
-- **Slider doesn’t show up?**  
-  Check that you created the `js/SliderControl.js` file and the name matches exactly.  
+- **The map appears, but there is no slider and there are no markers?**  
+  The top right corner is empty (**A**), because the browser cannot find the plugin file. Check that `SliderControl.js` is inside the `js` folder and that the name matches exactly.  
+
+  ![The map with no markers. A marks the empty top right corner, where the slider should be.](images/map-no-slider.jpg)
+
+- **Gray squares, or a message about blocked access, where the background map should be?**  
+  First check your internet connection. OpenStreetMap, which supplies the background map, asks web pages to identify themselves, and a file opened from your computer cannot. It may refuse such requests. If that happens, publish the map (Step 6) and view it at its web address.  
 
 - **Still broken?**  
-  In your browser, right-click → “Inspect” → click the **Console** tab. Red error messages will tell you what’s wrong (like a missing file).
+  In Chrome, Edge or Firefox, right-click the page, choose **Inspect**, then click the **Console** tab. Red error messages will tell you what’s wrong. In this example, the plugin file is missing (**A**), so the slider cannot start (**B**):
+
+  ![The Console tab in Chrome with two red messages. A marks the message that SliderControl.js was not found. B marks the message that sliderControl is not a function.](images/console-error.jpg)
 
 ---
 
 ## Step 6 (Optional): Publish Online with GitHub Pages
 If you want to share your map with others:
 
-1. Create a free account at [https://github.com](https://github.com).  
-2. Upload your entire `leaflet-map` folder into a new repository.  
-3. In your repo, go to **Settings → Pages**.  
-4. Under **Source**, choose your **main branch** and the **root folder**.  
-5. Save. GitHub will give you a link (like `https://yourname.github.io/leaflet-map`).  
+1. Create a free account at [https://github.com](https://github.com) and sign in.  
+2. Click the **+** at the top right, then **New repository**.  
+3. Name it `leaflet-map`. Choose **Public**, turn on **Add README**, and click **Create repository**. On a free account, only public repositories can be published.  
+4. In the new repository, click **Add file**, then **Upload files**.  
+5. Open the `leaflet-map` folder on your computer. Select `index.html` and the `js` folder, and drag both onto the GitHub page.  
+   **Important:** do not drag the `leaflet-map` folder itself. `index.html` must be at the top level of the repository, or your link will not work.  
+6. When both have uploaded, click the green button at the bottom of the page to save them to the **main** branch.  
+7. Click **Settings**, then **Pages** in the list on the left.  
+8. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Under **Branch**, choose **main** and **/ (root)**, then click **Save**.  
+9. Wait a few minutes. It can take up to 10. Then reload the **Pages** screen and click **Visit site**. Your link will look like `https://yourname.github.io/leaflet-map/`.  
+
+Anyone with the link can see your map, and anyone can see the files in your repository.
+
+For more detail, see GitHub's guides to [creating a site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) and [choosing what to publish](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 ---
 
 ## Next Steps
 - Replace the sample points with your own data.  
-- Store data in `data/popups.json` and load it with `$.getJSON`.  
+- Keep your points in a separate file, such as [`data/popups.json`](data/popups.json), and load it with `$.getJSON`. See [`example-data-file.html`](example-data-file.html) for a working example. Browsers block this when you double-click a page on your computer, so the map only works after you publish it (Step 6). Publish the `data` folder too.  
 - Add more features like custom icons, legends, or multiple datasets.
 
 ---
 
 ## Credits
 - Map powered by [Leaflet](https://leafletjs.com/)  
-- Slider plugin (`SliderControl.js`)  
+- Slider plugin (`SliderControl.js`): [LeafletSlider](https://github.com/geyerbri/LeafletSlider), maintained by Brian Geyer from the [original by Dennis Wilhelm](https://github.com/dwilhelm89/LeafletSlider). It has its own license, the [MIT License](js/LICENSE-SliderControl.md)  
 - Background tiles by [OpenStreetMap](https://www.openstreetmap.org/copyright)  
 
